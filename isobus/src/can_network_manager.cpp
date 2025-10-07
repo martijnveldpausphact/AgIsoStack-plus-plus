@@ -904,6 +904,7 @@ namespace isobus
 						partner->controlFunctionNAME = currentActiveControlFunction->get_NAME();
 						partner->initialized = true;
 						controlFunctionTable[partner->get_can_port()][partner->address] = std::shared_ptr<ControlFunction>(partner);
+						controlFunctionTable[partner->get_can_port()][partner->address]->claimedAddressSinceLastAddressClaimRequest = true; // I added just this line
 						process_control_function_state_change_callback(partner, ControlFunctionState::Online);
 
 						LOG_INFO("[NM]: A partner with name %016llx has claimed address %u on channel %u.",
